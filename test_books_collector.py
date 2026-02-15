@@ -13,10 +13,10 @@ class TestBooksCollector:
         ids=["len_1", "len_40"]
     )
     def test_add_new_book_adds_book_when_name_length_is_valid(self, collector, name):
-        #Act
+        # Act: добавляем книгу
         collector.add_new_book(name)
         
-        #Assert: книга добавилась
+        # Assert: книга добавилась
         assert name in collector.books_genre
 
 
@@ -29,8 +29,26 @@ class TestBooksCollector:
         ids=["len_0", "len_41"]
     )
     def test_add_new_book_does_not_add_book_when_name_length_is_invalid(self, collector, name):
-        #Act
+        # Act: добавляем книгу
         collector.add_new_book(name)
 
-        #Assert: книга не добавилась
+        # Assert: книга не добавилась
         assert name not in collector.books_genre
+    
+    
+    def test_set_book_genre_sets_valid_genre_for_existing_book(self, collector):
+        # Arrange: добавляем книгу
+        name = "Хоббит"
+        collector.add_new_book(name)
+
+        # Берём один любой валидный жанр (один класс эквивалентности, поэтому параметризацию по жанрам не делаю)
+        genre = "Фантастика"
+
+        # Act: устанавливаем жанр
+        collector.set_book_genre(name, genre)
+
+        # Assert: указанный жанр установился
+        assert collector.books_genre[name] == genre
+
+    
+    
