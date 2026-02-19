@@ -111,3 +111,20 @@ class TestBooksCollector:
         }
 
 
+    def test_get_books_for_children_returns_only_non_age_rated_books(self, collector):
+        
+        # Arrange: одна подходящая, одна возрастная
+        books = [
+        ("Хоббит", "Фантастика"),        # подходит детям
+        ("Шерлок Холмс", "Детективы"),   # возрастной жанр
+        ]
+
+        for name, genre in books:
+            collector.add_new_book(name)
+            collector.set_book_genre(name, genre)
+
+        # Act
+        result = collector.get_books_for_children()
+
+        # Assert
+        assert result == ["Хоббит"]
