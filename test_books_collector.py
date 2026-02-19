@@ -13,6 +13,7 @@ class TestBooksCollector:
         ids=["len_1", "len_40"]
     )
     def test_add_new_book_adds_book_when_name_length_is_valid(self, collector, name):
+        
         # Act: добавляем книгу
         collector.add_new_book(name)
         
@@ -23,12 +24,13 @@ class TestBooksCollector:
     @pytest.mark.parametrize(
         "name",
         [
-            "",         # 0 символов (ниже нижней границы)
-            "A" * 41,   # 41 символ (выше верхней границы)
+            "",         # 0 символов (меньше нижней границы)
+            "A" * 41,   # 41 символ (больше верхней границы)
         ],
         ids=["len_0", "len_41"]
     )
     def test_add_new_book_does_not_add_book_when_name_length_is_invalid(self, collector, name):
+        
         # Act: добавляем книгу
         collector.add_new_book(name)
 
@@ -37,6 +39,7 @@ class TestBooksCollector:
     
     
     def test_set_book_genre_sets_valid_genre_for_existing_book(self, collector):
+        
         # Arrange: добавляем книгу
         name = "Хоббит"
         collector.add_new_book(name)
@@ -50,5 +53,21 @@ class TestBooksCollector:
         # Assert: указанный жанр установился
         assert collector.books_genre[name] == genre
 
-    
-    
+
+    def test_get_book_genre_returns_genre_for_existing_book_with_genre(self, collector):
+        
+        # Arrange
+        name = "Хоббит"
+        genre = "Фантастика"
+
+        collector.add_new_book(name)
+        collector.set_book_genre(name, genre)
+
+        # Act
+        result = collector.get_book_genre(name)
+
+        # Assert
+        assert result == genre
+
+
+
