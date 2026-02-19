@@ -128,3 +128,16 @@ class TestBooksCollector:
 
         # Assert
         assert result == ["Хоббит"]
+
+
+    def test_add_book_in_favorites_does_not_add_nonexistent_book(self, collector):
+        # Arrange
+        name = "Несуществующая книга"
+
+        # Act
+        collector.add_book_in_favorites(name)
+
+        # Assert: книга не добавлена в избранное
+        assert name not in collector.get_list_of_favorites_books()
+
+
