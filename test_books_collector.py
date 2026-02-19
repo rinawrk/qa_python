@@ -154,3 +154,17 @@ class TestBooksCollector:
         # Assert: книга в избранном один раз
         favorites = collector.get_list_of_favorites_books()
         assert favorites.count(name) == 1
+
+
+    def test_delete_book_from_favorites_removed_book_not_in_list_of_favorites(self, collector):
+    
+        # Arrange
+        name = "Хоббит"
+        collector.add_new_book(name)
+        collector.add_book_in_favorites(name)
+
+        # Act
+        collector.delete_book_from_favorites(name)
+
+        # Assert
+        assert name not in collector.get_list_of_favorites_books()
