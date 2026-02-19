@@ -168,3 +168,17 @@ class TestBooksCollector:
 
         # Assert
         assert name not in collector.get_list_of_favorites_books()
+
+
+    def test_get_list_of_favorites_books_returns_added_favorite_book(self, collector):
+        
+        # Arrange
+        name = "Хоббит"
+        collector.add_new_book(name)
+        collector.add_book_in_favorites(name)
+
+        # Act
+        favorites = collector.get_list_of_favorites_books()
+
+        # Assert
+        assert favorites == [name]
