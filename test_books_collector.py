@@ -89,4 +89,25 @@ class TestBooksCollector:
         assert result == ["Хоббит"]
 
 
+    def test_get_books_genre_returns_books_with_their_genres(self, collector):
+        
+        # Arrange
+        books = [
+        ("Хоббит", "Фантастика"),
+        ("Шерлок Холмс", "Детективы"),
+        ]
+
+        for name, genre in books:
+            collector.add_new_book(name)
+            collector.set_book_genre(name, genre)
+
+        # Act
+        result = collector.get_books_genre()
+
+        # Assert
+        assert result == {
+            "Хоббит": "Фантастика",
+            "Шерлок Холмс": "Детективы",
+        }
+
 
