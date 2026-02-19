@@ -75,7 +75,7 @@ class TestBooksCollector:
         # Arrange
         books = [
         ("Хоббит", "Фантастика"),
-        ("Грозовой перевал", "Роман"),
+        ("Шерлок Холмс", "Детективы"),
         ]
 
         for name, genre in books:
@@ -87,3 +87,6 @@ class TestBooksCollector:
 
         # Assert
         assert result == ["Хоббит"]
+
+
+
