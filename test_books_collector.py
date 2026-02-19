@@ -141,3 +141,16 @@ class TestBooksCollector:
         assert name not in collector.get_list_of_favorites_books()
 
 
+    def test_add_book_in_favorites_does_not_add_duplicate(self, collector):
+        
+        # Arrange
+        name = "Хоббит"
+        collector.add_new_book(name)
+
+        # Act: добавляем дважды
+        collector.add_book_in_favorites(name)
+        collector.add_book_in_favorites(name)
+
+        # Assert: книга в избранном один раз
+        favorites = collector.get_list_of_favorites_books()
+        assert favorites.count(name) == 1
