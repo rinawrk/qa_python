@@ -17,7 +17,7 @@ class TestBooksCollector:
         # Act
         collector.add_new_book(name)
         
-        # Assert: книга добавляется
+        # Assert: книга добавилась
         assert name in collector.books_genre
 
 
@@ -34,7 +34,7 @@ class TestBooksCollector:
         # Act
         collector.add_new_book(name)
 
-        # Assert: книга не добавляется
+        # Assert: книга не добавилась
         assert name not in collector.books_genre
     
     
@@ -84,7 +84,7 @@ class TestBooksCollector:
         # Act
         result = collector.get_books_with_specific_genre("Фантастика")
 
-        # Assert: в результате есть только книга запрошенного жанра
+        # Assert: в результате возвращается только книга запрошенного жанра
         assert result == ["Хоббит"]
 
 
@@ -125,7 +125,7 @@ class TestBooksCollector:
         # Act
         result = collector.get_books_for_children()
 
-        # Assert: в результате есть только книга подходящего жанра
+        # Assert: в результате возвращается только книга подходящего жанра
         assert result == ["Хоббит"]
 
 
