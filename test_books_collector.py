@@ -17,7 +17,7 @@ class TestBooksCollector:
         # Act
         collector.add_new_book(name)
         
-        # Assert: книга добавилась
+        # Assert: книга добавляется
         assert name in collector.books_genre
 
 
@@ -34,7 +34,7 @@ class TestBooksCollector:
         # Act
         collector.add_new_book(name)
 
-        # Assert: книга не добавилась
+        # Assert: книга не добавляется
         assert name not in collector.books_genre
     
     
@@ -49,7 +49,7 @@ class TestBooksCollector:
         # Act
         collector.set_book_genre(name, genre)
 
-        # Assert: установился указанный жанр
+        # Assert: для книги установлен указанный жанр
         assert collector.books_genre[name] == genre
 
 
@@ -65,7 +65,7 @@ class TestBooksCollector:
         # Act
         result = collector.get_book_genre(name)
 
-        # Assert
+        # Assert: полученный в результате жанр соответсвует жанру книги
         assert result == genre
 
 
@@ -84,7 +84,7 @@ class TestBooksCollector:
         # Act
         result = collector.get_books_with_specific_genre("Фантастика")
 
-        # Assert
+        # Assert: в результате есть только книга запрошенного жанра
         assert result == ["Хоббит"]
 
 
@@ -103,7 +103,7 @@ class TestBooksCollector:
         # Act
         result = collector.get_books_genre()
 
-        # Assert
+        # Assert: в результате возвращается словарь с указанными данными
         assert result == {
             "Хоббит": "Фантастика",
             "Шерлок Холмс": "Детективы",
@@ -125,7 +125,7 @@ class TestBooksCollector:
         # Act
         result = collector.get_books_for_children()
 
-        # Assert
+        # Assert: в результате есть только книга подходящего жанра
         assert result == ["Хоббит"]
 
 
@@ -139,7 +139,7 @@ class TestBooksCollector:
         collector.add_book_in_favorites(name)
         collector.add_book_in_favorites(name)
 
-        # Assert: книга в избранном один раз
+        # Assert: книга в избранном встречается один раз
         favorites = collector.get_list_of_favorites_books()
         assert favorites.count(name) == 1
 
@@ -154,7 +154,7 @@ class TestBooksCollector:
         # Act
         collector.delete_book_from_favorites(name)
 
-        # Assert
+        # Assert: удалённой книги нет в списке избранного
         assert name not in collector.get_list_of_favorites_books()
 
 
@@ -168,5 +168,5 @@ class TestBooksCollector:
         # Act
         favorites = collector.get_list_of_favorites_books()
 
-        # Assert
+        # Assert: в результате возвращается добавленная в избранное книга
         assert favorites == [name]
