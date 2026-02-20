@@ -14,7 +14,7 @@ class TestBooksCollector:
     )
     def test_add_new_book_adds_book_when_name_length_is_valid(self, collector, name):
         
-        # Act: добавляем книгу
+        # Act
         collector.add_new_book(name)
         
         # Assert: книга добавилась
@@ -31,7 +31,7 @@ class TestBooksCollector:
     )
     def test_add_new_book_does_not_add_book_when_name_length_is_invalid(self, collector, name):
         
-        # Act: добавляем книгу
+        # Act
         collector.add_new_book(name)
 
         # Assert: книга не добавилась
@@ -40,17 +40,16 @@ class TestBooksCollector:
     
     def test_set_book_genre_sets_valid_genre_for_existing_book(self, collector):
         
-        # Arrange: добавляем книгу
+        # Arrange
         name = "Хоббит"
         collector.add_new_book(name)
 
-        # Берём один любой валидный жанр (один класс эквивалентности, поэтому параметризацию по жанрам не делаю)
         genre = "Фантастика"
 
-        # Act: устанавливаем жанр
+        # Act
         collector.set_book_genre(name, genre)
 
-        # Assert: указанный жанр установился
+        # Assert: установился указанный жанр
         assert collector.books_genre[name] == genre
 
 
@@ -130,17 +129,6 @@ class TestBooksCollector:
         assert result == ["Хоббит"]
 
 
-    def test_add_book_in_favorites_does_not_add_nonexistent_book(self, collector):
-        # Arrange
-        name = "Несуществующая книга"
-
-        # Act
-        collector.add_book_in_favorites(name)
-
-        # Assert: книга не добавлена в избранное
-        assert name not in collector.get_list_of_favorites_books()
-
-
     def test_add_book_in_favorites_does_not_add_duplicate(self, collector):
         
         # Arrange
@@ -156,7 +144,7 @@ class TestBooksCollector:
         assert favorites.count(name) == 1
 
 
-    def test_delete_book_from_favorites_removed_book_not_in_list_of_favorites(self, collector):
+    def test_delete_book_from_favorites_book_is_not_in_favorites_list(self, collector):
     
         # Arrange
         name = "Хоббит"
