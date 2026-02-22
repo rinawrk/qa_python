@@ -17,7 +17,7 @@ class TestBooksCollector:
         # Act
         collector.add_new_book(name)
         
-        # Assert: книга добавилась
+        # Assert: книга добавилась в словарь
         assert name in collector.books_genre
 
 
@@ -34,7 +34,7 @@ class TestBooksCollector:
         # Act
         collector.add_new_book(name)
 
-        # Assert: книга не добавилась
+        # Assert: книга не добавилась в словарь
         assert name not in collector.books_genre
     
     
