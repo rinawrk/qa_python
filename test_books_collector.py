@@ -18,7 +18,7 @@ class TestBooksCollector:
         collector.add_new_book(name)
         
         # Assert: книга добавилась в словарь
-        assert name in collector.books_genre
+        assert name in collector.get_books_genre()
 
 
     @pytest.mark.parametrize(
@@ -35,7 +35,7 @@ class TestBooksCollector:
         collector.add_new_book(name)
 
         # Assert: книга не добавилась в словарь
-        assert name not in collector.books_genre
+        assert name not in collector.get_books_genre()
     
     
     def test_set_book_genre_sets_valid_genre_for_existing_book(self, collector):
@@ -50,7 +50,7 @@ class TestBooksCollector:
         collector.set_book_genre(name, genre)
 
         # Assert: для книги установлен указанный жанр
-        assert collector.books_genre[name] == genre
+        assert collector.get_book_genre(name) == genre
 
 
     def test_get_book_genre_returns_genre_for_existing_book_with_genre(self, collector):
@@ -71,7 +71,7 @@ class TestBooksCollector:
 
     def test_get_books_with_specific_genre_returns_books_with_requested_genre(self, collector):
         
-        # Arrange
+        # Arrange: две книги с валидными жанрами - проверка фильтрации одним тестом
         books = [
         ("Хоббит", "Фантастика"),
         ("Шерлок Холмс", "Детективы"),
@@ -112,7 +112,7 @@ class TestBooksCollector:
 
     def test_get_books_for_children_returns_only_non_age_rated_books(self, collector):
         
-        # Arrange: одна подходящая, одна возрастная
+        # Arrange: одна подходящая, одна возрастная - проверка фильтрации одним тестом
         books = [
         ("Хоббит", "Фантастика"),        # подходит детям
         ("Шерлок Холмс", "Детективы"),   # возрастной жанр
@@ -141,7 +141,7 @@ class TestBooksCollector:
 
         # Assert: книга в избранном встречается один раз
         favorites = collector.get_list_of_favorites_books()
-        assert favorites.count(name) == 1
+        assert len(favorites) == 1
 
 
     def test_delete_book_from_favorites_book_is_not_in_favorites_list(self, collector):
